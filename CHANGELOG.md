@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.1
+
+- Updated the package description and installation guide for LeadMagic for n8n. Find **LeadMagic** in the n8n nodes panel or install `n8n-nodes-leadmagic` on a self-hosted instance.
+
 ## 1.8.0
 
 ### New
