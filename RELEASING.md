@@ -26,9 +26,15 @@ The workflow authenticates through npm trusted publishing. Confirm that the pack
 
 ## n8n verification
 
-Read the [current n8n verification guidelines](https://docs.n8n.io/connect/create-nodes/build-your-node/reference/verification-guidelines) and [submission instructions](https://docs.n8n.io/connect/create-nodes/deploy-your-node/submit-community-nodes). Submit the published package through the Creator Portal linked by n8n. Submission/review is separate from npm publication; never claim verification until n8n approves it.
+### Updates to LeadMagic
 
-Provide the npm package, GitHub repository, README/authentication instructions, supported operation list, sanitized example workflows, and test evidence. Supply any requested test credentials privately through n8n's authorized process, never in this repository. The package retains its original operation IDs, uses n8n credentials and HTTP helpers, and has no runtime dependencies, filesystem access, or environment-variable access.
+For an update to the verified LeadMagic node, publish a new version under `n8n-nodes-leadmagic`. n8n monitors this package on npm automatically, checks the update against its guidelines, and rolls out approved updates on its biweekly release cycle. Check the live version in the Creator Portal and the public listing before announcing availability in n8n. [LeadMagic in the Creator Portal](https://creators.n8n.io/nodes/n8n-nodes-leadmagic/integration) · [Public LeadMagic listing](https://n8n.io/integrations/leadmagic/)
+
+### First verification of a new community node
+
+Submit a newly published community node through the Creator Portal for its initial review. Provide the npm package, GitHub repository, README and authentication instructions, supported operations, example workflows with synthetic data, and test evidence. Supply any requested test credentials privately through n8n's authorized process. [Verification guidelines](https://docs.n8n.io/connect/create-nodes/build-your-node/reference/verification-guidelines) · [Submission instructions](https://docs.n8n.io/connect/create-nodes/deploy-your-node/submit-community-nodes)
+
+### Branding assets
 
 The official SVG has an opaque purple background, so the same artwork is used for the light and dark icon variants. Strict lint passes with no warnings and no disabled rules.
 
