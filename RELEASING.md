@@ -1,6 +1,6 @@
 # Publishing and n8n availability
 
-The npm package is `n8n-nodes-leadmagic`, owned by `jesseoue`. Keep this existing package name so installations can upgrade. The source repository is `LeadMagic/leadmagic-n8n`.
+LeadMagic for n8n uses the npm package `n8n-nodes-leadmagic`. Existing workflows reference its node type `n8n-nodes-leadmagic.leadMagic`. The source repository is `LeadMagic/leadmagic-n8n`.
 
 ## One-time npm setup
 
@@ -14,21 +14,27 @@ An npm package owner must sign in and configure a GitHub Actions trusted publish
 | Environment | `npm-release` |
 | Allowed action | Direct `npm publish` |
 
-Trusted publishing is configured and is the only authentication the workflow uses: GitHub issues a short-lived OIDC token for each run, so no npm token is stored in GitHub or anywhere else. Do not add an `NPM_TOKEN` secret. If one has ever been created for this package, revoke it on npmjs.com. See [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/).
+The workflow authenticates through npm trusted publishing. Confirm that the package’s trusted publisher matches the settings above before releasing. GitHub issues a short-lived OIDC token for each run. Do not add an `NPM_TOKEN` secret. If one has ever been created for this package, revoke it on npmjs.com. See [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/).
 
 ## Validate and publish
 
 1. Update the package version and changelog; install with the committed pnpm lockfile.
 2. Run `pnpm lint`, `pnpm test`, `pnpm check:package`, the dependency audit, and the public-file check. Test an installed package in a development n8n instance before release. Use synthetic inputs and obtain authorization before any paid API call.
 3. Merge after CI passes. The `npm-release` environment requires approval from `@jesseoue` before a release or dry run starts. Run the **Publish to npm** workflow on `main` with `dry_run=true` to inspect packaging.
-4. Publish a GitHub release with a tag matching the package version (for example, `v1.7.0`), or manually run the workflow on `main` with `dry_run=false`. Both publish using provenance and must reference a commit already in `main`. Do not reuse an npm version that already exists.
+4. Publish a GitHub release with a tag matching the package version (`v` followed by the version in `package.json`), or manually run the workflow on `main` with `dry_run=false`. Both publish using provenance and must reference a commit already in `main`. Do not reuse an npm version that already exists.
 5. Verify the npm version, integrity, provenance, logo assets, and node/credential entrypoints. Install the published version in a development n8n instance and test saved workflow compatibility.
 
 ## n8n verification
 
-Read the [current n8n verification guidelines](https://docs.n8n.io/connect/create-nodes/build-your-node/reference/verification-guidelines) and [submission instructions](https://docs.n8n.io/connect/create-nodes/deploy-your-node/submit-community-nodes). Submit the published package through the Creator Portal linked by n8n. Submission/review is separate from npm publication; never claim verification until n8n approves it.
+### Updates to LeadMagic
 
-Provide the npm package, GitHub repository, README/authentication instructions, supported operation list, sanitized example workflows, and test evidence. Supply any requested test credentials privately through n8n's authorized process, never in this repository. The package retains its original operation IDs, uses n8n credentials and HTTP helpers, and has no runtime dependencies, filesystem access, or environment-variable access.
+For an update to the verified LeadMagic node, publish a new version under `n8n-nodes-leadmagic`. n8n monitors this package on npm automatically, checks the update against its guidelines, and rolls out approved updates on its biweekly release cycle. Check the live version in the Creator Portal and the public listing before announcing availability in n8n. [LeadMagic in the Creator Portal](https://creators.n8n.io/nodes/n8n-nodes-leadmagic/integration) · [Public LeadMagic listing](https://n8n.io/integrations/leadmagic/)
+
+### First verification of a new community node
+
+Submit a newly published community node through the Creator Portal for its initial review. Provide the npm package, GitHub repository, README and authentication instructions, supported operations, example workflows with synthetic data, and test evidence. Supply any requested test credentials privately through n8n's authorized process. [Verification guidelines](https://docs.n8n.io/connect/create-nodes/build-your-node/reference/verification-guidelines) · [Submission instructions](https://docs.n8n.io/connect/create-nodes/deploy-your-node/submit-community-nodes)
+
+### Branding assets
 
 The official SVG has an opaque purple background, so the same artwork is used for the light and dark icon variants. Strict lint passes with no warnings and no disabled rules.
 

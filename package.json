@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-leadmagic",
-  "version": "1.8.0",
-  "description": "Official LeadMagic node for n8n: find and validate work emails, search people, companies, local businesses, and jobs, and enrich B2B data.",
+  "version": "1.8.1",
+  "description": "LeadMagic for n8n helps you find and validate work emails, search people and companies, and run bulk enrichment jobs in your workflows.",
   "keywords": [
     "n8n-community-node-package",
     "n8n",
@@ -31,7 +31,7 @@
     "email-validation-api"
   ],
   "license": "MIT",
-  "homepage": "https://github.com/LeadMagic/leadmagic-n8n",
+  "homepage": "https://n8n.io/integrations/leadmagic/",
   "author": {
     "name": "LeadMagic",
     "email": "support@leadmagic.io",

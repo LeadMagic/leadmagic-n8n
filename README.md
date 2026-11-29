@@ -2,9 +2,9 @@
 
 <img src="https://raw.githubusercontent.com/LeadMagic/leadmagic-n8n/main/nodes/LeadMagic/leadmagic.svg" width="64" height="64" alt="LeadMagic logo">
 
-The official [LeadMagic](https://leadmagic.io?utm_source=github&utm_medium=readme&utm_campaign=leadmagic-n8n) community node for [n8n](https://n8n.io). Find and validate work emails, search people, companies, local businesses, and job postings, and enrich B2B records inside any n8n workflow or AI agent.
+Use LeadMagic for n8n to find and validate work emails, look up people and companies, or enrich a list with a bulk job. Add the **LeadMagic** node to a workflow and connect your **LeadMagic API** credential.
 
-[npm](https://www.npmjs.com/package/n8n-nodes-leadmagic) · [Workflow templates](https://github.com/LeadMagic/leadmagic-n8n/blob/main/templates/README.md) · [API reference](https://leadmagic.io/docs/api-reference?utm_source=github&utm_medium=readme&utm_campaign=leadmagic-n8n) · [Credits and pricing](https://leadmagic.io/docs/v1/credits?utm_source=github&utm_medium=readme&utm_campaign=leadmagic-n8n) · [Changelog](https://github.com/LeadMagic/leadmagic-n8n/blob/main/CHANGELOG.md)
+[LeadMagic](https://leadmagic.io?utm_source=github&utm_medium=readme&utm_campaign=leadmagic-n8n) · [n8n integration](https://n8n.io/integrations/leadmagic/) · [npm package](https://www.npmjs.com/package/n8n-nodes-leadmagic) · [Workflow templates](https://github.com/LeadMagic/leadmagic-n8n/blob/main/templates/README.md) · [API reference](https://leadmagic.io/docs/api-reference?utm_source=github&utm_medium=readme&utm_campaign=leadmagic-n8n) · [Credits and pricing](https://leadmagic.io/docs/v1/credits?utm_source=github&utm_medium=readme&utm_campaign=leadmagic-n8n) · [Changelog](https://github.com/LeadMagic/leadmagic-n8n/blob/main/CHANGELOG.md)
 
 ## Contents
 
@@ -23,13 +23,11 @@ The official [LeadMagic](https://leadmagic.io?utm_source=github&utm_medium=readm
 
 ## Install
 
-**Self-hosted n8n:** go to **Settings → Community Nodes → Install**, enter `n8n-nodes-leadmagic`, and confirm. Restart n8n if your deployment requires it. See n8n's [community node installation guide](https://docs.n8n.io/integrations/community-nodes/installation/gui-install/).
+**n8n Cloud** — An instance owner or admin can open the nodes panel, search for **LeadMagic**, and select the node with the verified badge. Check which version n8n has approved in the integration listing. [LeadMagic on n8n](https://n8n.io/integrations/leadmagic/)
 
-**Queue mode or Docker without the GUI:** install the package into the n8n custom extensions folder or your image (`npm install n8n-nodes-leadmagic`), as described in [manual installation](https://docs.n8n.io/integrations/community-nodes/installation/manual-install/).
+**Self-hosted n8n** — Open **Settings → Community Nodes → Install**, enter `n8n-nodes-leadmagic`, and confirm. To upgrade an existing installation, select **Update** beside the package. [n8n installation guide](https://docs.n8n.io/integrations/community-nodes/installation/gui-install/)
 
-**n8n Cloud:** community nodes appear in Cloud only after n8n verifies them. Search for "LeadMagic" in the nodes panel; if it isn't there yet, use a self-hosted instance or the HTTP Request node in the meantime.
-
-**Upgrade:** Settings → Community Nodes → `n8n-nodes-leadmagic` → Update. Saved workflows keep working: operation IDs and parameter names are stable across 1.x releases.
+**Manual installation** — In the n8n environment, run `npm install n8n-nodes-leadmagic` from `~/.n8n/nodes` and restart n8n. In queue mode, make the package available to the main instance and its workers. [Manual installation guide](https://docs.n8n.io/integrations/community-nodes/installation/manual-install/)
 
 ## Authentication
 
@@ -191,7 +189,7 @@ For endpoints the node does not cover, keep the HTTP Request node and set **Auth
 
 ## Compatibility
 
-- Built and tested against n8n 2.47 (current stable). Requires an n8n version that supports community nodes and AI tools.
+- Built and tested against n8n 2.47. Requires an n8n version that supports community nodes and AI tools.
 - Node.js 22 or newer for development.
 - No runtime dependencies. The package uses only n8n's HTTP helpers, with no filesystem or environment-variable access.
 - Published from GitHub Actions with an npm [provenance attestation](https://www.npmjs.com/package/n8n-nodes-leadmagic#provenance), as n8n requires for verified nodes.
