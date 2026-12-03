@@ -8,6 +8,10 @@ on:
         description: Validate the package without publishing
         default: true
         type: boolean
+      bootstrap:
+        description: Recover a missing package using the temporary npm-release token
+        default: false
+        type: boolean
 permissions:
   contents: read
 concurrency:
@@ -49,11 +53,19 @@ jobs:
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: node -e 'if (process.env.RELEASE_TAG !== "v" + require("./package.json").version) process.exit(1)'
-      # Authenticates with npm trusted publishing (GitHub OIDC): no npm token is
-      # stored anywhere. npm signs a provenance attestation, which n8n requires.
       - name: Publish with npm trusted publishing
-        if: github.event_name == 'release' || !inputs.dry_run
+        if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run && !inputs.bootstrap)
         run: npm publish --provenance --access public
+      - name: Publish with the temporary npm recovery token
+        if: github.event_name == 'workflow_dispatch' && !inputs.dry_run && inputs.bootstrap
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "::error::Set the temporary NPM_TOKEN secret in the npm-release environment."
+            exit 1
+          fi
+          npm publish --provenance --access public --ignore-scripts
       - name: Dry run
         if: github.event_name == 'workflow_dispatch' && inputs.dry_run
         run: npm publish --dry-run --ignore-scripts

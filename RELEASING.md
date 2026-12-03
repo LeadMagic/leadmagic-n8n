@@ -14,7 +14,16 @@ An npm package owner must sign in and configure a GitHub Actions trusted publish
 | Environment | `npm-release` |
 | Allowed action | Direct `npm publish` |
 
-The workflow authenticates through npm trusted publishing. Confirm that the package’s trusted publisher matches the settings above before releasing. GitHub issues a short-lived OIDC token for each run. Do not add an `NPM_TOKEN` secret. If one has ever been created for this package, revoke it on npmjs.com. See [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/).
+Regular releases authenticate through npm trusted publishing. Confirm that the package’s trusted publisher matches the settings above before releasing. GitHub issues a short-lived OIDC token for each run. See [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/).
+
+## Recover a fully unpublished package
+
+When all versions are unpublished, npm removes the package settings, including its trusted publisher. Confirm the registry has no published versions and use a version that has never been published. npm holds the package name for 24 hours after a full unpublish.
+
+1. Create a temporary [granular npm access token](https://docs.npmjs.com/creating-and-viewing-access-tokens/) with **Read and write (publish and stage)** under packages, **All Packages**, **Bypass two-factor authentication**, and the shortest expiry. A package that does not yet exist cannot be selected individually. Save the token as the `NPM_TOKEN` secret in the GitHub `npm-release` environment. npm plans to [end direct publishing with granular tokens in January 2027](https://docs.npmjs.com/about-access-tokens/#direct-publishing-is-being-deprecated).
+2. After the recovery workflow is on `main`, run **Publish to npm** on `main` with `bootstrap=true` and `dry_run=false`, then approve the deployment. The workflow validates and publishes with provenance. An older failed run still uses its original workflow definition.
+3. Verify the version and provenance on npm. Delete the GitHub secret and revoke the temporary npm token.
+4. Configure the trusted publisher above when the next version is ready. npm requires a successful trusted publish within two days of creating the configuration. Verify the next release completes using OIDC.
 
 ## Validate and publish
 
