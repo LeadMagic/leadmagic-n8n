@@ -16,6 +16,7 @@ function safe(value: unknown): string | undefined {
 /**
  * Read LeadMagic's documented error envelope
  * ({ errors: [{ code, title, detail, action }], meta: { request_id } })
+ * or RFC 9457 Problem Details ({ type, title, status, detail, code, action, instance })
  * from wherever the HTTP client stored the response body.
  */
 export function leadMagicErrorBody(error: unknown): {
@@ -45,16 +46,28 @@ export function leadMagicErrorBody(error: unknown): {
       }
     }
     const parsed = record(body);
-    const first = Array.isArray(parsed?.errors)
-      ? record(parsed?.errors[0])
+    if (!parsed) continue;
+    const requestId =
+      safe(record(parsed.meta)?.request_id) ??
+      safe(record(parsed.trace)?.request_id) ??
+      safe(parsed.instance);
+    const first = Array.isArray(parsed.errors)
+      ? record(parsed.errors[0])
       : undefined;
-    if (!first) continue;
-    return {
-      code: safe(first.code),
-      detail: safe(first.detail) ?? safe(first.title),
-      action: safe(first.action),
-      requestId: safe(record(parsed?.meta)?.request_id),
-    };
+    if (first) {
+      return {
+        code: safe(first.code),
+        detail: safe(first.detail) ?? safe(first.title),
+        action: safe(first.action),
+        requestId,
+      };
+    }
+    const code = safe(parsed.code);
+    const detail = safe(parsed.detail) ?? safe(parsed.title);
+    const action = safe(parsed.action);
+    if (code || detail || action || requestId) {
+      return { code, detail, action, requestId };
+    }
   }
   return {};
 }
