@@ -1,5 +1,19 @@
 {
  "paths": {
+  "DELETE /v1/batch/budgets/{id}": {
+   "body": [],
+   "query": []
+  },
+  "DELETE /v1/batch/suppression-lists/{listId}": {
+   "body": [],
+   "query": []
+  },
+  "DELETE /v1/batch/suppression-lists/{listId}/emails": {
+   "body": [
+    "emails"
+   ],
+   "query": []
+  },
   "GET /bulk/capabilities": {
    "body": [],
    "query": []
@@ -74,6 +88,10 @@
    "body": [],
    "query": []
   },
+  "GET /v1/analytics/day/{date}": {
+   "body": [],
+   "query": []
+  },
   "GET /v1/analytics/products": {
    "body": [],
    "query": [
@@ -91,6 +109,68 @@
    "body": [],
    "query": [
     "days"
+   ]
+  },
+  "GET /v1/batch": {
+   "body": [],
+   "query": [
+    "client_id",
+    "limit",
+    "offset",
+    "product",
+    "status"
+   ]
+  },
+  "GET /v1/batch/budgets": {
+   "body": [],
+   "query": []
+  },
+  "GET /v1/batch/budgets/status": {
+   "body": [],
+   "query": []
+  },
+  "GET /v1/batch/campaign/{campaignId}/metrics": {
+   "body": [],
+   "query": []
+  },
+  "GET /v1/batch/clients": {
+   "body": [],
+   "query": []
+  },
+  "GET /v1/batch/clients/{clientId}/metrics": {
+   "body": [],
+   "query": []
+  },
+  "GET /v1/batch/clients/{clientId}/webhooks": {
+   "body": [],
+   "query": []
+  },
+  "GET /v1/batch/providers": {
+   "body": [],
+   "query": []
+  },
+  "GET /v1/batch/suppression-lists": {
+   "body": [],
+   "query": []
+  },
+  "GET /v1/batch/suppression-lists/{listId}": {
+   "body": [],
+   "query": [
+    "limit",
+    "offset"
+   ]
+  },
+  "GET /v1/batch/{batchId}": {
+   "body": [],
+   "query": []
+  },
+  "GET /v1/batch/{batchId}/results": {
+   "body": [],
+   "query": [
+    "format",
+    "limit",
+    "offset",
+    "status"
    ]
   },
   "GET /v1/credits": {
@@ -114,6 +194,10 @@
    "query": []
   },
   "GET /v1/jobs/regions": {
+   "body": [],
+   "query": []
+  },
+  "GET /v1/me": {
    "body": [],
    "query": []
   },
@@ -184,6 +268,28 @@
     "offset",
     "q"
    ]
+  },
+  "PATCH /bulk/jobs/{jobId}/priority": {
+   "body": [
+    "priority"
+   ],
+   "query": []
+  },
+  "PATCH /v1/batch/budgets/{id}": {
+   "body": [
+    "alert_email",
+    "alert_threshold_pct",
+    "max_credits",
+    "period"
+   ],
+   "query": []
+  },
+  "PATCH /v1/{product}/batch/{batchId}": {
+   "body": [
+    "client_id",
+    "metadata"
+   ],
+   "query": []
   },
   "POST /bulk/jobs/{jobId}/pause": {
    "body": [],
@@ -286,6 +392,88 @@
    ],
    "query": []
   },
+  "POST /v1/batch": {
+   "body": [
+    "budget_user_id",
+    "client_id",
+    "client_name",
+    "idempotencyKey",
+    "items",
+    "metadata",
+    "priority",
+    "webhook_url"
+   ],
+   "query": []
+  },
+  "POST /v1/batch/budgets": {
+   "body": [
+    "alert_email",
+    "alert_threshold_pct",
+    "max_credits",
+    "period",
+    "scope",
+    "scope_value"
+   ],
+   "query": []
+  },
+  "POST /v1/batch/clients": {
+   "body": [
+    "address",
+    "billing_rate",
+    "contact_email",
+    "custom_fields",
+    "display_name",
+    "industry",
+    "name",
+    "notes",
+    "phone",
+    "website"
+   ],
+   "query": []
+  },
+  "POST /v1/batch/clients/{clientId}/webhooks": {
+   "body": [],
+   "query": []
+  },
+  "POST /v1/batch/preview-cost": {
+   "body": [
+    "budget_user_id",
+    "client_id",
+    "client_name",
+    "items",
+    "metadata"
+   ],
+   "query": []
+  },
+  "POST /v1/batch/providers": {
+   "body": [
+    "authCredentialName",
+    "authCredentialValue",
+    "authType",
+    "baseUrl",
+    "defaultHeaders",
+    "defaultMethod",
+    "healthCheckExpectedStatus",
+    "healthCheckUrl",
+    "name",
+    "rateLimitRpm",
+    "responseMapping"
+   ],
+   "query": []
+  },
+  "POST /v1/batch/suppression-lists": {
+   "body": [
+    "emails",
+    "list_id"
+   ],
+   "query": []
+  },
+  "POST /v1/batch/suppression-lists/{listId}/emails": {
+   "body": [
+    "emails"
+   ],
+   "query": []
+  },
   "POST /v1/companies/company-funding": {
    "body": [
     "company_domain",
@@ -340,6 +528,28 @@
    ],
    "query": []
   },
+  "POST /v1/jobs/targeting": {
+   "body": [
+    "analysis_depth",
+    "companies_to_score",
+    "constraints",
+    "evidence_depth",
+    "evidence_per_company",
+    "examples",
+    "goal",
+    "include_ai_explanations",
+    "include_evidence",
+    "limit",
+    "my_company",
+    "score_count",
+    "since_days",
+    "target_company",
+    "use_ai_screening",
+    "use_seed_company_job_similarity",
+    "use_target_title_hnsw"
+   ],
+   "query": []
+  },
   "POST /v1/people/b2b-profile": {
    "body": [
     "personal_email",
@@ -356,18 +566,24 @@
   "POST /v1/people/email-finder": {
    "body": [
     "allow_domain_mismatch",
+    "bypass_cache",
     "company_name",
     "domain",
     "first_name",
     "full_name",
     "last_name",
-    "profile_url"
+    "profile_url",
+    "strict_domain"
    ],
    "query": []
   },
   "POST /v1/people/email-validation": {
    "body": [
-    "email"
+    "bypass_cache",
+    "email",
+    "include_extended_info",
+    "include_verification_details",
+    "verification_policy"
    ],
    "query": []
   },
@@ -411,7 +627,8 @@
    "body": [
     "company_domain",
     "company_name",
-    "job_title"
+    "job_title",
+    "linkedin_url"
    ],
    "query": []
   },
